@@ -1,0 +1,768 @@
+:nani_bakers_landing.html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nani Bakers & Grazers | ناني بيكرز</title>
+    <!-- Tailwind CSS for utility styles and fast layout building -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for gorgeous typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Alex+Brush&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nani: {
+                            cream: '#FAF6F0',      /* Warm cream background from menu */
+                            blush: '#E5B1B1',      /* Soft signature pastel pink/rose */
+                            roseDark: '#9C6F6F',   /* Dark rose tint for hover/accents */
+                            charcoal: '#4E4541',   /* Warm brownish-charcoal text from menu logo */
+                            gold: '#D4AF37',       /* Luxury gold outlines */
+                            goldLight: '#F3E5AB',  /* Soft gold accent */
+                            cardBg: '#FCF9F5'      /* Lighter card base */
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        alex: ['Alex Brush', 'cursive'],
+                        cinzel: ['Cinzel', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Elegant smooth scroll and general body styling matching the warm branding */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FAF6F0;
+            color: #4E4541;
+            overflow-x: hidden;
+        }
+        /* Calligraphy styling for "Nani" logo and subtitle signatures */
+        .nani-script {
+            font-family: 'Alex Brush', cursive;
+        }
+        .nani-luxury-font {
+            font-family: 'Cinzel', serif;
+        }
+        /* Background decorative elements matching the botanical illustrations in ChatGPT Image Jun 15, 2026, 06_35_22 PM.png */
+        .leaf-decor {
+            pointer-events: none;
+            opacity: 0.12;
+            transition: transform 0.5s ease;
+        }
+        /* Hero section curved/arch line work matching the classic framing of the menu */
+        .arch-frame {
+            border-radius: 200px 200px 0 0;
+            border: 1px solid rgba(229, 177, 177, 0.4);
+            position: relative;
+        }
+        /* Soft, luxury glassmorphism reflecting the premium visual presentation of image_8acb76.jpg */
+        .glass-header {
+            background: rgba(250, 246, 240, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(229, 177, 177, 0.2);
+        }
+        .glass-card {
+            background: rgba(252, 249, 245, 0.9);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(229, 177, 177, 0.35);
+        }
+        /* Heart beating keyframe animation matching the sweet hearts in the menu */
+        @keyframes gentle-beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .heart-pulse {
+            animation: gentle-beat 2s infinite ease-in-out;
+        }
+        /* Styling for the floating products pedestal/tray layout in the hero (similar to cosmetic podium setup) */
+        .hero-display-tray {
+            position: relative;
+            background: radial-gradient(circle, rgba(252, 249, 245, 0.9) 0%, rgba(229, 177, 177, 0.15) 100%);
+            border-radius: 50%;
+            width: 480px;
+            height: 480px;
+        }
+        /* Custom scrollbar to match the pink-brown palette */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E5B1B1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9C6F6F;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative flex flex-col">
+
+    <!-- Leaf Decor Bottom Left & Top Right -->
+    <div class="fixed top-0 right-0 w-64 h-64 leaf-decor z-0 translate-x-12 -translate-y-12">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#E5B1B1" stroke-width="1.5">
+            <path d="M10,90 Q50,50 90,10 M50,50 Q40,30 30,35 Q40,50 50,50 M50,50 Q60,70 70,65 Q60,50 50,50 M70,30 Q80,15 90,20 Q80,35 70,30 M30,70 Q20,85 10,80 Q20,65 30,70" />
+        </svg>
+    </div>
+    <div class="fixed bottom-0 left-0 w-80 h-80 leaf-decor z-0 -translate-x-16 translate-y-16">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#E5B1B1" stroke-width="1">
+            <path d="M90,90 Q50,50 10,10 M50,50 Q40,30 30,35 Q40,50 50,50 M50,50 Q60,70 70,65 Q60,50 50,50 M70,30 Q80,15 90,20 Q80,35 70,30 M30,70 Q20,85 10,80 Q20,65 30,70" />
+        </svg>
+    </div>
+
+    <!-- 1. Floating Top Glass Navigation Header (Sleek layout from image_8acb76.jpg) -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header px-6 py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
+            <!-- Quick Contact Button -->
+            <div class="hidden md:flex items-center gap-3">
+                <a href="#order-form" class="bg-nani-blush hover:bg-nani-roseDark text-white font-medium px-5 py-2 rounded-full transition-all duration-300 shadow-sm flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>طلب مخصص</span>
+                </a>
+                <a href="https://wa.me/218921225459" target="_blank" class="border border-nani-blush text-nani-charcoal hover:bg-nani-cream px-4 py-2 rounded-full text-sm transition-all duration-300">
+                    <i class="fa-brands fa-whatsapp text-emerald-600 ml-1"></i> تواصل مباشر
+                </a>
+            </div>
+
+            <!-- Sleek Horizontal Navigation (Translated layout style from image_8acb76.jpg) -->
+            <nav class="hidden lg:flex items-center gap-8 text-nani-charcoal font-medium text-sm">
+                <a href="#hero" class="hover:text-nani-blush transition-colors">الرئيسية</a>
+                <span class="text-nani-blush">•</span>
+                <a href="#savoury-bakes" class="hover:text-nani-blush transition-colors">المخبوزات المالحة</a>
+                <span class="text-nani-blush">•</span>
+                <a href="#platters" class="hover:text-nani-blush transition-colors">صناديق الضيافة</a>
+                <span class="text-nani-blush">•</span>
+                <a href="#breakfast" class="hover:text-nani-blush transition-colors">باقات الفطور</a>
+            </nav>
+
+            <!-- Brand Logo (Left/Center from image_8acb76.jpg style but localized) -->
+            <div class="flex items-center gap-2">
+                <div class="text-right">
+                    <div class="nani-script text-4xl text-nani-blush leading-none -mb-1">Nani</div>
+                    <div class="nani-luxury-font text-xs tracking-widest text-nani-charcoal font-semibold">BAKERS & GRAZERS</div>
+                </div>
+                <div class="w-10 h-10 rounded-full border border-nani-blush/40 flex items-center justify-center bg-white shadow-sm">
+                    <i class="fa-solid fa-heart text-nani-blush text-sm heart-pulse"></i>
+                </div>
+            </div>
+            
+        </div>
+    </header>
+
+    <!-- 2. LUXURIOUS HERO SECTION (Reinterpreting image_8acb76.jpg's layout with Nani Bakers warm branding) -->
+    <section id="hero" class="relative min-h-screen pt-28 pb-12 flex items-center justify-center z-10 overflow-hidden">
+        <!-- Blush pink side background gradient block mimicking the background flow of the cosmetic layout -->
+        <div class="absolute inset-y-0 left-0 w-full lg:w-1/2 bg-gradient-to-r from-nani-cream via-nani-cream to-transparent z-0"></div>
+        <div class="absolute top-1/4 right-0 w-96 h-96 bg-nani-blush/10 rounded-full filter blur-3xl z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+            
+            <!-- LEFT SIDE: Text, calligraphy accents and CTA buttons (Matching layout of image_8acb76.jpg) -->
+            <div class="flex flex-col text-right order-2 lg:order-1 items-start lg:items-start text-center lg:text-right">
+                
+                <div class="flex items-center gap-2 mb-4 bg-white/80 border border-nani-blush/30 px-3 py-1.5 rounded-full shadow-sm mx-auto lg:mx-0">
+                    <i class="fa-solid fa-cheese text-amber-500"></i>
+                    <span class="text-xs font-semibold text-nani-charcoal uppercase tracking-wider">مخبوزات يدوية ونكهات أصيلة</span>
+                    <i class="fa-solid fa-heart text-nani-blush text-[10px]"></i>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-nani-charcoal leading-tight mb-6">
+                    مخبوزات فاخرة<br>
+                    <span class="text-nani-blush font-light playfair italic">وصناديق أجبان</span> منسقة
+                </h1>
+                
+                <p class="text-lg text-nani-charcoal/80 mb-8 max-w-xl leading-relaxed">
+                    نقدم لكم في <span class="text-nani-blush font-bold">Nani Bakers</span> تجربة مميزة ومترفة للضيافة الفاخرة؛ نجمع فيها بين المخبوزات المالحة المخبوزة طازجة يومياً، وصناديق الأجبان اللذيذة المنسقة بذوق رفيع يناسب جميع مناسباتكم السعيدة.
+                </p>
+
+                <!-- Action Button Pair (Dual buttons inspired by the white & outline buttons in image_8acb76.jpg) -->
+                <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mx-auto lg:mx-0">
+                    <a href="#menu-catalog" class="bg-nani-blush hover:bg-nani-roseDark text-white font-semibold text-base px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 text-center flex items-center justify-center gap-2">
+                        <span>تصفح قائمة الطعام</span>
+                        <i class="fa-solid fa-arrow-down text-sm"></i>
+                    </a>
+                    <a href="#order-form" class="bg-white hover:bg-nani-cream text-nani-charcoal border border-nani-blush/50 font-semibold text-base px-8 py-4 rounded-full shadow-md hover:shadow-lg transition-all duration-300 text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-basket-shopping text-nani-blush"></i>
+                        <span>الطلب السريع والمباشر</span>
+                    </a>
+                </div>
+
+                <!-- Small Trust Indicator below button stacked neatly -->
+                <div class="mt-8 flex items-center gap-4 justify-center lg:justify-start w-full">
+                    <div class="flex -space-x-2 space-x-reverse">
+                        <div class="w-8 h-8 rounded-full border-2 border-white bg-slate-300 flex items-center justify-center text-[10px] font-bold">100%</div>
+                        <div class="w-8 h-8 rounded-full border-2 border-white bg-nani-blush flex items-center justify-center text-white"><i class="fa-solid fa-heart text-[10px]"></i></div>
+                        <div class="w-8 h-8 rounded-full border-2 border-white bg-amber-100 flex items-center justify-center"><i class="fa-solid fa-star text-[10px] text-amber-500"></i></div>
+                    </div>
+                    <span class="text-xs text-nani-charcoal/70 font-medium">مُعدّ بكل حب وشغف لضيافة استثنائية</span>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: The beautiful floating luxury display pedestal with floral detailing (Adapting image_8acb76.jpg) -->
+            <div class="flex justify-center items-center order-1 lg:order-2 relative z-10 py-8">
+                
+                <!-- Gold circle and pink aura matching the layout framing -->
+                <div class="hero-display-tray flex items-center justify-center p-6">
+                    
+                    <!-- Decorative Golden Arched Frame resembling the menu borders in image_2026-06-17_11-38-44.jpeg -->
+                    <div class="absolute inset-4 arch-frame bg-transparent z-0"></div>
+
+                    <!-- Inner Image Container: Rounded and elevated like the cosmetic products layout -->
+                    <div class="w-80 h-96 rounded-t-full overflow-hidden shadow-2xl relative z-10 border-4 border-white transition-transform duration-700 hover:scale-[1.03]">
+                        <!-- High quality aesthetic image: Cheese platter and bakes backdrop -->
+                        <img src="image\nani.jpeg" alt="Nani Grazing Platter and Bakes" class="w-full h-full object-cover">
+                        <!-- Tiny overlay label -->
+                        <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-xl text-center shadow-md">
+                            <span class="text-xs font-semibold tracking-wider text-nani-charcoal block">Artisanal Grazing Platters</span>
+                            <span class="text-[10px] text-nani-blush font-medium block mt-0.5">منسقة يدويًا لتلائم ذوقكم الرفيع</span>
+                        </div>
+                    </div>
+
+                    <!-- Floating Botanical branches / Flowers & Hearts flanking the main element (Same style as image_8acb76.jpg cosmetics layout) -->
+                    <!-- Botanical Element Left -->
+                    <div class="absolute left-2 top-1/4 w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg border border-nani-blush/30 z-20">
+                        <i class="fa-solid fa-wheat-awn text-xl text-nani-blush"></i>
+                    </div>
+                    <!-- Heart Decor Right -->
+                    <div class="absolute -right-2 top-1/3 bg-white/95 px-3 py-2 rounded-2xl flex items-center gap-2 shadow-lg border border-nani-blush/30 z-20 heart-pulse">
+                        <i class="fa-solid fa-heart text-red-400 text-sm"></i>
+                        <span class="text-xs font-bold text-nani-charcoal">بكل حب</span>
+                    </div>
+                    <!-- Cheese item Decor Bottom Left -->
+                    <div class="absolute left-6 bottom-16 bg-white/95 px-3 py-1.5 rounded-2xl flex items-center gap-2 shadow-lg border border-nani-blush/30 z-20">
+                        <span class="text-xs font-bold text-nani-charcoal">🧀 أجبان مستوردة</span>
+                    </div>
+
+                    <!-- Ambient glowing base podium -->
+                    <div class="absolute bottom-4 w-72 h-4 bg-nani-charcoal/10 rounded-full filter blur-md"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. DETAILED MENU SECTIONS & GRID (Adapting the card layouts of image_8acb76.jpg) -->
+    <section id="menu-catalog" class="py-20 bg-white/40 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <!-- Section Header centered with custom botanical divider -->
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-nani-blush nani-script text-3xl block mb-2">Our Curated Selection</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-nani-charcoal mb-4">تصفح قائمة طعام ناني بيكرز</h2>
+                <!-- Botanical heart divider matching the logo -->
+                <div class="flex items-center justify-center gap-3">
+                    <div class="h-[1px] w-12 bg-nani-blush/60"></div>
+                    <i class="fa-solid fa-heart text-nani-blush text-sm heart-pulse"></i>
+                    <div class="h-[1px] w-12 bg-nani-blush/60"></div>
+                </div>
+                <p class="text-sm text-nani-charcoal/70 mt-3">اضغط على زر الإضافة لإعداد سلة طلباتك، ثم أرسلها بضغطة واحدة إلى الواتساب!</p>
+            </div>
+
+            <!-- CATEGORY 1: SAVOURY BAKES -->
+            <div id="savoury-bakes" class="mb-20">
+                <div class="flex items-center gap-4 mb-8 border-b border-nani-blush/20 pb-4">
+                    <span class="w-10 h-10 rounded-full bg-nani-blush/10 flex items-center justify-center text-nani-blush text-lg">🥐</span>
+                    <h3 class="text-2xl font-bold text-nani-charcoal">المخبوزات المالحة اللذيذة</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Item Card 1 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border border-nani-blush/15 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                        <div class="relative h-48 overflow-hidden bg-nani-cream">
+                            <img src="image\pizza.jpg" alt="بيتزا ناني فاخرة" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-xs font-bold text-nani-charcoal px-3 py-1 rounded-full shadow-sm">طازج يومياً</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="text-lg font-bold text-nani-charcoal">بيتزا ناني المميزة</h4>
+                                    <span class="text-base font-extrabold text-nani-blush">2 د.ل</span>
+                                </div>
+                                <p class="text-sm text-nani-charcoal/70 mb-4">عجينة فريدة مخبوزة بصلصة غنية وتشكيلة أجبان فاخرة مع الأعشاب.</p>
+                            </div>
+                            <button onclick="addToCart('بيتزا ناني المميزة', 2)" class="w-full bg-nani-cream hover:bg-nani-blush hover:text-white text-nani-charcoal font-semibold py-2.5 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 text-sm border border-nani-blush/20">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>أضف إلى الطلب</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item Card 2 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border border-nani-blush/15 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                        <div class="relative h-48 overflow-hidden bg-nani-cream">
+                            <img src="image\tona.jpg" alt="كرواسون تونة" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="text-lg font-bold text-nani-charcoal">كرواسون تونة فاخر</h4>
+                                    <span class="text-base font-extrabold text-nani-blush">3 د.ل</span>
+                                </div>
+                                <p class="text-sm text-nani-charcoal/70 mb-4">كرواسون غني بالزبدة والطبقات المقرمشة محشو بخلطة التونة الشهية.</p>
+                            </div>
+                            <button onclick="addToCart('كرواسون تونة فاخر', 3)" class="w-full bg-nani-cream hover:bg-nani-blush hover:text-white text-nani-charcoal font-semibold py-2.5 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 text-sm border border-nani-blush/20">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>أضف إلى الطلب</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item Card 3 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border border-nani-blush/15 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                        <div class="relative h-48 overflow-hidden bg-nani-cream">
+                            <!-- Placeholder image tailored for savory bakery pastry rolls -->
+                            <img src="image\spansh_with_cheese.jpg" alt="فطائر سلك وجبنة" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="text-lg font-bold text-nani-charcoal">فطائر سلك وجبنة</h4>
+                                    <span class="text-base font-extrabold text-nani-blush">4 د.ل</span>
+                                </div>
+                                <p class="text-sm text-nani-charcoal/70 mb-4">مزيج لذيذ من السلك الطازج والجبنة العضوية الفاخرة المخبوزة بعناية.</p>
+                            </div>
+                            <button onclick="addToCart('فطائر سلك وجبنة', 4)" class="w-full bg-nani-cream hover:bg-nani-blush hover:text-white text-nani-charcoal font-semibold py-2.5 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 text-sm border border-nani-blush/20">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>أضف إلى الطلب</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item Card 4 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border border-nani-blush/15 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                        <div class="relative h-48 overflow-hidden bg-nani-cream">
+                            <img src="image\zaytona.jpg" alt="فطائر جبنة وزيتون" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="text-lg font-bold text-nani-charcoal">فطائر جبنة وزيتون</h4>
+                                    <span class="text-base font-extrabold text-nani-blush">3.5 د.ل</span>
+                                </div>
+                                <p class="text-sm text-nani-charcoal/70 mb-4">فطائر غنية بالجبن الكريمي الناعم مع شرائح الزيتون الأسود الفاخر.</p>
+                            </div>
+                            <button onclick="addToCart('فطائر جبنة وزيتون', 3.5)" class="w-full bg-nani-cream hover:bg-nani-blush hover:text-white text-nani-charcoal font-semibold py-2.5 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 text-sm border border-nani-blush/20">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>أضف إلى الطلب</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item Card 5 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border border-nani-blush/15 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                        <div class="relative h-48 overflow-hidden bg-nani-cream">
+                            <img src="image\zater.jpg" alt="فطائر جبنة ونعناع" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="text-lg font-bold text-nani-charcoal">فطائر جبنة ونعناع</h4>
+                                    <span class="text-base font-extrabold text-nani-blush">3 د.ل</span>
+                                </div>
+                                <p class="text-sm text-nani-charcoal/70 mb-4">طعم منعش ومميز للجبنة الناعمة مع النعناع البلدي الطازج.</p>
+                            </div>
+                            <button onclick="addToCart('فطائر جبنة ونعناع', 3)" class="w-full bg-nani-cream hover:bg-nani-blush hover:text-white text-nani-charcoal font-semibold py-2.5 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 text-sm border border-nani-blush/20">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>أضف إلى الطلب</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item Card 6 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border border-nani-blush/15 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                        <div class="relative h-48 overflow-hidden bg-nani-cream">
+                            <img src="image\roll.jpg" alt="مسخن رول" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="text-lg font-bold text-nani-charcoal">مسخن رول فاخر</h4>
+                                    <span class="text-base font-extrabold text-nani-blush">5 د.ل</span>
+                                </div>
+                                <p class="text-sm text-nani-charcoal/70 mb-4">لفائف الدجاج الطازج المطبوخ مع زيت الزيتون البلدي والسماق الفاخر.</p>
+                            </div>
+                            <button onclick="addToCart('مسخن رول فاخر', 5)" class="w-full bg-nani-cream hover:bg-nani-blush hover:text-white text-nani-charcoal font-semibold py-2.5 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 text-sm border border-nani-blush/20">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>أضف إلى الطلب</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORY 2: HOSPITALITY BOXES & GRAZING PLATTERS -->
+            <div id="platters" class="mb-20">
+                <div class="flex items-center gap-4 mb-8 border-b border-nani-blush/20 pb-4">
+                    <span class="w-10 h-10 rounded-full bg-nani-blush/10 flex items-center justify-center text-nani-blush text-lg">🧺</span>
+                    <h3 class="text-2xl font-bold text-nani-charcoal">بوكسات الضيافة والبلاتر الفاخرة</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Box 1 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border border-nani-blush/15 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col md:flex-row group">
+                        <div class="relative w-full md:w-48 h-48 md:h-full min-h-[192px] bg-nani-cream">
+                            <img src="image\24box.jpg" alt="بوكس الضيافة" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-nani-blush text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">الأكثر طلباً</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="text-lg font-bold text-nani-charcoal">بوكس الضيافة المتميز</h4>
+                                    <span class="text-xl font-extrabold text-nani-blush">85 د.ل</span>
+                                </div>
+                                <p class="text-sm text-nani-charcoal/70 mb-4">يحتوي على 24 قطعة من أربعة أصناف مخبوزات مملحة ومختارة بعناية فائقة لتناسب زواركم وضيافتكم الفاخرة.</p>
+                            </div>
+                            <button onclick="addToCart('بوكس الضيافة المتميز (24 قطعة)', 85)" class="w-full bg-nani-blush hover:bg-nani-roseDark text-white font-semibold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 text-sm">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>أضف للطلب</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Box 2 -->
+                    <div class="bg-white rounded-3xl overflow-hidden border border-nani-blush/15 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col md:flex-row group">
+                        <div class="relative w-full md:w-48 h-48 md:h-full min-h-[192px] bg-nani-cream">
+                            <img src="image\cheese.jpg" alt="التشيز بلاتر" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="text-lg font-bold text-nani-charcoal">باكج التشيز بلاتر الفاخر</h4>
+                                    <span class="text-xl font-extrabold text-nani-blush">150 د.ل</span>
+                                </div>
+                                <p class="text-sm text-nani-charcoal/70 mb-4">تشكيلة فخمة من الأجبان المستوردة، الفواكه الطازجة، الزيتون المتبل، والمكسرات المقرمشة، مع إمكانية إضافة لوح خشبي.</p>
+                            </div>
+                            <button onclick="addToCart('باكج التشيز بلاتر الفاخر', 150)" class="w-full bg-nani-blush hover:bg-nani-roseDark text-white font-semibold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 text-sm">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>أضف للطلب</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORY 3: BREAKFAST PACKAGES -->
+            <div id="breakfast" class="mb-12">
+                <div class="flex items-center gap-4 mb-8 border-b border-nani-blush/20 pb-4">
+                    <span class="w-10 h-10 rounded-full bg-nani-blush/10 flex items-center justify-center text-nani-blush text-lg">☕</span>
+                    <h3 class="text-2xl font-bold text-nani-charcoal">باقات الفطور المتكاملة</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Item 1 -->
+                    <div class="bg-white rounded-3xl p-6 border border-nani-blush/15 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-32 h-32 bg-nani-blush/5 rounded-full -translate-x-10 -translate-y-10"></div>
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <h4 class="text-xl font-bold text-nani-charcoal">فطور متكامل لشخصين</h4>
+                                <span class="text-2xl font-extrabold text-nani-blush">250 د.ل</span>
+                            </div>
+                            <p class="text-sm text-nani-charcoal/70 mb-6 leading-relaxed">باقة فطور فاخرة مجهزة لشخصين تحتوي على خيارات من المخبوزات الساخنة، تشكيلة من الأجبان، عسل طبيعي، مربى، فواكه موسمية، ومشروب ساخن من اختيارك.</p>
+                        </div>
+                        <button onclick="addToCart('باقة فطور متكامل لشخصين', 250)" class="w-full bg-nani-cream hover:bg-nani-blush hover:text-white text-nani-charcoal font-semibold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 text-sm border border-nani-blush/20">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                            <span>أضف باقة الفطور</span>
+                        </button>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="bg-white rounded-3xl p-6 border border-nani-blush/15 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-32 h-32 bg-nani-blush/5 rounded-full -translate-x-10 -translate-y-10"></div>
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <h4 class="text-xl font-bold text-nani-charcoal">فطور متكامل لأربعة أشخاص</h4>
+                                <span class="text-2xl font-extrabold text-nani-blush">380 د.ل</span>
+                            </div>
+                            <p class="text-sm text-nani-charcoal/70 mb-6 leading-relaxed">باقة مخصصة للعائلات والتجمعات الصغيرة. تشمل تشكيلة مضاعفة وفخمة من المخبوزات والكرواسون، بلاتر أجبان منوع، أطباق مرافقة فاخرة، وتجهيز راقٍ.</p>
+                        </div>
+                        <button onclick="addToCart('باقة فطور متكامل لـ 4 أشخاص', 380)" class="w-full bg-nani-cream hover:bg-nani-blush hover:text-white text-nani-charcoal font-semibold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 text-sm border border-nani-blush/20">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                            <span>أضف باقة الفطور</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. CUSTOM & SPECIAL ORDER FORM (An elegant addition inspired by premium branding setup) -->
+    <section id="order-form" class="py-20 bg-nani-cream/70 relative z-10">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 border border-nani-blush/20 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-1/3 h-1/3 bg-gradient-to-br from-nani-blush/10 to-transparent rounded-bl-full"></div>
+                
+                <div class="text-center mb-8 relative z-10">
+                    <span class="text-nani-blush nani-script text-2xl block">Special Catering</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-nani-charcoal mt-1">هل لديك مناسبة خاصة أو طلب مخصص؟</h3>
+                    <p class="text-xs text-nani-charcoal/70 mt-2">اكتب تفاصيل مناسبتك، البكجات المطلوبة، وسيقوم فريق ناني بالتواصل معك وتنسيق أدق التفاصيل.</p>
+                </div>
+
+                <form id="custom-catering-form" onsubmit="sendCateringRequest(event)" class="space-y-6 relative z-10">
+                    <div>
+                        <label class="block text-sm font-semibold text-nani-charcoal mb-2">الاسم الكريم</label>
+                        <input type="text" id="cust-name" required class="w-full px-4 py-3 rounded-xl border border-nani-blush/30 focus:outline-none focus:ring-2 focus:ring-nani-blush bg-nani-cream/30 text-sm" placeholder="أدخل اسمك هنا...">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-nani-charcoal mb-2">نوع المناسبة</label>
+                            <select id="cust-event" class="w-full px-4 py-3 rounded-xl border border-nani-blush/30 focus:outline-none focus:ring-2 focus:ring-nani-blush bg-nani-cream/30 text-sm">
+                                <option value="ضيافة منزلية">ضيافة منزلية / لمة عائلية</option>
+                                <option value="خطوبة / زفاف">حفل خطوبة أو زفاف</option>
+                                <option value="اجتماع عمل">اجتماع أو مناسبة عمل</option>
+                                <option value="عيد ميلاد / حفلة">عيد ميلاد / حفلة خاصة</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-nani-charcoal mb-2">العدد المتوقع للضيوف</label>
+                            <input type="number" id="cust-count" required min="1" class="w-full px-4 py-3 rounded-xl border border-nani-blush/30 focus:outline-none focus:ring-2 focus:ring-nani-blush bg-nani-cream/30 text-sm" placeholder="مثال: 20 شخص">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-nani-charcoal mb-2">التفاصيل والطلبات الإضافية</label>
+                        <textarea id="cust-details" rows="4" class="w-full px-4 py-3 rounded-xl border border-nani-blush/30 focus:outline-none focus:ring-2 focus:ring-nani-blush bg-nani-cream/30 text-sm" placeholder="اكتب هنا إذا كنت ترغب في توفير أوانٍ خشبية مخصصة، نوع معين من الأجبان، أو أي ملاحظات أخرى..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-nani-blush hover:bg-nani-roseDark text-white font-semibold py-4 rounded-xl shadow-md transition-all duration-300 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>إرسال تفاصيل المناسبة للواتساب</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ACTIVE SHOPPING CART / ORDER FLOATING BOARD (Persistent state bar) -->
+    <div id="cart-drawer" class="fixed bottom-0 left-0 right-0 z-50 transform translate-y-full transition-transform duration-500 ease-in-out">
+        <div class="max-w-4xl mx-auto px-4 pb-4">
+            <div class="bg-white/95 backdrop-blur-md rounded-t-3xl shadow-2xl border-t border-x border-nani-blush/30 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                
+                <div class="flex items-center gap-4 w-full sm:w-auto">
+                    <div class="w-12 h-12 rounded-2xl bg-nani-blush/10 flex items-center justify-center text-nani-blush">
+                        <i class="fa-solid fa-basket-shopping text-xl"></i>
+                    </div>
+                    <div class="text-right">
+                        <h4 class="font-bold text-nani-charcoal text-base">سلة طلباتك من ناني بيكرز</h4>
+                        <p class="text-xs text-nani-charcoal/60 mt-0.5">لديك <span id="cart-count-badge" class="font-bold text-nani-blush">0</span> أصناف مضافة</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto border-t sm:border-t-0 pt-3 sm:pt-0 border-nani-blush/10">
+                    <div class="text-right">
+                        <span class="text-xs text-nani-charcoal/60 block">إجمالي الحساب</span>
+                        <span id="cart-total-price" class="text-xl font-extrabold text-nani-blush">0 د.ل</span>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <!-- Reset Button -->
+                        <button onclick="clearCart()" class="p-3 text-nani-charcoal/60 hover:text-red-500 transition-colors text-sm" title="تفريع السلة">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                        <!-- WhatsApp Checkout Button -->
+                        <button onclick="checkoutToWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md transition-all duration-300 flex items-center gap-2 text-sm">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>تأكيد وإرسال الطلب</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. HIGH-END ELEGANT FOOTER (Classic elements from ChatGPT Image Jun 15, 2026, 06_35_22 PM.png) -->
+    <footer class="bg-nani-charcoal text-white pt-16 pb-8 relative z-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-white/10 pb-12 mb-8">
+                
+                <!-- Col 1: Brand details and hours -->
+                <div class="text-right flex flex-col items-start">
+                    <div class="nani-script text-5xl text-nani-blush -mb-2">Nani</div>
+                    <div class="nani-luxury-font text-sm tracking-widest text-white/90 font-bold mb-4">BAKERS & GRAZERS</div>
+                    <p class="text-xs text-white/70 leading-relaxed max-w-xs mb-4">
+                        مخبوزات مالحة طازجة، وصناديق أجبان منسقة بعناية لجميع مناسباتكم الجميلة في ليبيا.
+                    </p>
+                    <div class="flex items-center gap-2 text-xs text-nani-blush">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>الطلب مسبقاً قبل بـ 24 ساعة يضمن لكم أفضل جودة</span>
+                    </div>
+                </div>
+
+                <!-- Col 2: Useful Fast Navigation links -->
+                <div class="text-right">
+                    <h4 class="font-bold text-lg mb-6 text-nani-blush">أقسام المنيو</h4>
+                    <ul class="space-y-3 text-sm text-white/70">
+                        <li><a href="#savoury-bakes" class="hover:text-nani-blush transition-colors">🥐 المخبوزات المالحة</a></li>
+                        <li><a href="#platters" class="hover:text-nani-blush transition-colors">🧺 صناديق الضيافة والبلاتر</a></li>
+                        <li><a href="#breakfast" class="hover:text-nani-blush transition-colors">☕ باقات الفطور الفخمة</a></li>
+                        <li><a href="#order-form" class="hover:text-nani-blush transition-colors">✨ طلب التجهيز والمناسبات</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Social & Location contact details -->
+                <div class="text-right">
+                    <h4 class="font-bold text-lg mb-6 text-nani-blush">تواصل معنا</h4>
+                    <ul class="space-y-4 text-sm text-white/70">
+                        <li class="flex items-center gap-3 justify-start">
+                            <i class="fa-solid fa-location-dot text-nani-blush"></i>
+                            <span>طرابلس، ليبيا</span>
+                        </li>
+                        <li class="flex items-center gap-3 justify-start">
+                            <i class="fa-solid fa-phone text-nani-blush"></i>
+                            <span dir="ltr">+218 921225459</span>
+                        </li>
+                        <li class="flex items-center gap-3 justify-start">
+                            <i class="fa-brands fa-instagram text-nani-blush text-base"></i>
+                            <a href="#" class="hover:underline">@nani.bakers.ly</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright and Credits -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50 text-center sm:text-right">
+                <p>© 2026 Nani Bakers & Grazers. جميع الحقوق محفوظة.</p>
+                <div class="flex items-center gap-2">
+                    <span>صُنع بكل حب وشغف</span>
+                    <i class="fa-solid fa-heart text-nani-blush heart-pulse"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT FOR CART & WHATSAPP ORDERS -->
+    <script>
+        // WhatsApp configurations
+        // Replace with your real WhatsApp phone number with country code (e.g. 218910000000 for Libya)
+        const WHATSAPP_PHONE = "218921225459";
+
+        // Global cart array to hold items
+        let cart = [];
+
+        // Function to add a product to the cart
+        function addToCart(itemName, itemPrice) {
+            // Check if item already exists
+            const existingItem = cart.find(item => item.name === itemName);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: itemName,
+                    price: itemPrice,
+                    quantity: 1
+                });
+            }
+            
+            // Render cart state and trigger animation feedback
+            updateCartUI();
+            showFloatingCart();
+        }
+
+        // Function to update the floating cart details
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            document.getElementById('cart-count-badge').innerText = totalCount;
+            document.getElementById('cart-total-price').innerText = `${totalPrice} د.ل`;
+        }
+
+        // Function to show/hide the drawer based on items
+        function showFloatingCart() {
+            const drawer = document.getElementById('cart-drawer');
+            if (cart.length > 0) {
+                drawer.classList.remove('translate-y-full');
+            } else {
+                drawer.classList.add('translate-y-full');
+            }
+        }
+
+        // Function to clear all items in cart
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+            showFloatingCart();
+        }
+
+        // Function to checkout and send the formatted orders directly to WhatsApp
+        function checkoutToWhatsApp() {
+            if (cart.length === 0) return;
+
+            let totalSum = 0;
+            let message = `مرحباً ناني بيكرز 🌸\nلقد قمت باختيار بعض الأصناف اللذيذة من الموقع وأود طلبها:\n\n`;
+            
+            cart.forEach((item, index) => {
+                const subTotal = item.price * item.quantity;
+                totalSum += subTotal;
+                message += `${index + 1}. 📌 *${item.name}*\n    العدد: ${item.quantity} × ${item.price} د.ل | الفرعي: *${subTotal} د.ل*\n\n`;
+            });
+
+            message += `--------------------------------\n💰 *الإجمالي الكلي للحساب:* *${totalSum} د.ل*\n\nالرجاء تأكيد الطلبية وتحديد موعد التسليم المناسب للتجهيز ✨`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodedMessage}`;
+            
+            // Open WhatsApp with order details in new tab
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Function for Custom Catering Form submittals
+        function sendCateringRequest(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('cust-name').value;
+            const eventType = document.getElementById('cust-event').value;
+            const count = document.getElementById('cust-count').value;
+            const details = document.getElementById('cust-details').value;
+
+            let message = `مرحباً ناني بيكرز 🌸\nأود طلب تجهيز مخصص لمناسبة خاصة تفاصيلها كالتالي:\n\n`;
+            message += `👤 *الاسم:* ${name}\n`;
+            message += `🎉 *نوع المناسبة:* ${eventType}\n`;
+            message += `👥 *العدد المتوقع:* ${count} شخص\n`;
+            if (details.trim() !== "") {
+                message += `📝 *تفاصيل إضافية:* ${details}\n`;
+            }
+            message += `\nالرجاء التواصل معي لمناقشة قائمة الطعام المنسقة والأسعار ✨`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Elegant floating visual effect on navbar when scrolling
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md', 'py-3');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.remove('shadow-md', 'py-3');
+                header.classList.add('py-4');
+            }
+        });
+    </script>
+</body>
+</html>
